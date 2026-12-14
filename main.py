@@ -11,7 +11,7 @@ TEXT = "I thanked the chatbot for the recipe, then stood in my kitchen unsure if
 def main() -> None:
     text = TEXT
     assert 1 <= len(text) <= 280
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "entry.txt").write_bytes(text.encode("utf-8"))
